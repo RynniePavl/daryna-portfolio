@@ -1,19 +1,17 @@
-# Daryna Pavlenko · Portfolio
+# Daryna Pavlenko · Digital Designer
 
-Двомовне портфоліо із сімома кейсами. Для локального перегляду відкрийте `index.html` або запустіть у цій папці команду `python3 -m http.server 3000` і перейдіть на http://localhost:3000/.
+[Portfolio](https://daryna-design.netlify.app/) · [Українською](https://daryna-design.netlify.app/#uk) · [Po polsku](https://daryna-design.netlify.app/#pl)
 
-## Редагування
+Five selected projects, additional work and a [touchscreen memorial demo](https://daryna-design.netlify.app/#uk-memorial) covering the 2014 list and one biography.
 
-- У `projects.js` зібрано описи кейсів. У кожній парі першим іде англійський текст, другим — український.
-- У `images/` зберігаються обкладинки 1920 × 1440. Після заміни обкладинки з іншою композицією перевірте координати в `artwork` і для меморіалу в `memorial.js`.
-- У `app.js` розташовані контакти, навігація і логіка карток.
-- У `style.css` зібрано стилі для обох мов і всіх розмірів екрана.
-- У `fonts/` зберігаються локальні шрифти та їхні ліцензії.
+## Local preview
 
-## Stella & Memorial
+Run `python3 -m http.server 8080` from this folder and open <http://localhost:8080/>. The site uses static files and local fonts, video and scripts. No build step is required.
 
-Пряме посилання на кейс має закінчуватися на `/#memorial`. Локальне демо відтворює вибір 2014 року, пошук серед восьми імен, фрагмент біографії Артура Пушанка і зміну кегля. Інтерактивний приклад працює без підключення до Figma. Посилання на прототип відкривається окремо, доступ залежить від налаштувань файлу у Figma.
+## Files
 
-## GitHub Pages
-
-Сайт працює зі статичними файлами. У налаштуваннях Pages виберіть **Deploy from a branch**, гілку **main** і папку **/(root)**. Додаткова збірка не потрібна.
+- `index.html` contains the entry point, sharing information and script order.
+- `assets/site.js` contains the portfolio application, project data and translations.
+- `assets/details.css` contains responsive layout and video controls.
+- `assets/stella.js` and `assets/stella.css` contain the memorial demo.
+- `media/` contains cover images, project galleries and the original desktop and mobile video loops.
