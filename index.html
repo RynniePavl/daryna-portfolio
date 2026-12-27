@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#f8f6f0" />
+    <title>Daryna Pavlenko — UI/UX & Visual Designer</title>
+    <meta
+      name="description"
+      content="Explore seven selected projects by Daryna Pavlenko, from a touchscreen memorial in Zhytomyr to e-commerce, visual identities and art direction."
+    />
+    <meta property="og:title" content="Daryna Pavlenko — Selected Work" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="images/05-ai.jpg" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="fonts/inter-latin-wght-normal.woff2"
+    />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      crossorigin
+      href="fonts/instrument-serif-latin-400-italic.woff2"
+    />
+    <link rel="preload" as="image" href="images/05-ai.jpg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="projects.js" defer></script>
+    <script src="app.js" defer></script>
+    <script src="memorial.js" defer></script>
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3 12h17M13 5l7 7-7 7" />
+        </symbol>
+        <symbol id="out" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M5 5h14v14" />
+        </symbol>
+        <symbol id="cross" viewBox="0 0 24 24">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" height="7" width="7" rx="1" />
+          <rect x="14" y="3" height="7" width="7" rx="1" />
+          <rect x="3" y="14" height="7" width="7" rx="1" />
+          <rect x="14" y="14" height="7" width="7" rx="1" />
+        </symbol>
+        <symbol id="deck" viewBox="0 0 24 24">
+          <rect x="7.5" y="4" width="9" height="16" rx="1.5" />
+          <path d="m5 6-3 1 2.5 12M19 6l3 1-2.5 12" />
+        </symbol>
+        <symbol id="shuffle" viewBox="0 0 24 24">
+          <path
+            d="M2 6h2c7 0 8 12 15 12h3m-3-3 3 3-3 3M2 18h2q3 0 5-3m5-6q2-3 5-3h3m-3-3 3 3-3 3"
+          />
+        </symbol>
+        <symbol id="burst" viewBox="0 0 100 100">
+          <g stroke="currentColor" stroke-width="13">
+            <path d="M50 0v100M0 50h100" />
+            <path transform="rotate(30 50 50)" d="M50 0v100M0 50h100" />
+            <path transform="rotate(60 50 50)" d="M50 0v100M0 50h100" />
+          </g>
+        </symbol>
+      </defs>
+    </svg>
+    <div class="home">
+      <header>
+        <a href="#work" class="logo" aria-label="Daryna Pavlenko"
+          >dp<span>.</span></a
+        >
+        <nav>
+          <a class="active" href="#work" data-en="Work" data-uk="Роботи">Work</a
+          ><a href="#about" data-en="About" data-uk="Про мене">About</a>
+        </nav>
+        <div class="languages">
+          <button data-lang="en" aria-pressed="true">EN</button><span>/</span
+          ><button data-lang="uk" aria-pressed="false">UA</button>
+        </div>
+        <a class="contact pill" href="#contact"
+          ><span data-en="Let’s talk" data-uk="Написати">Let’s talk</span
+          ><svg class="icon"><use href="#out" /></svg
+        ></a>
+      </header>
+      <main id="work">
+        <div class="intro">
+          <h1>
+            Daryna <em>Pavlenko</em
+            ><svg aria-hidden="true" class="sun"><use href="#burst" /></svg>
+          </h1>
+          <p
+            data-en="UI/UX &amp; Visual Designer"
+            data-uk="UI/UX та візуальна дизайнерка"
+          >
+            UI/UX &amp; Visual Designer
+          </p>
+        </div>
+        <section class="showcase" aria-label="Selected work">
+          <div class="annotation" aria-hidden="true">
+            <span data-en="drag to explore" data-uk="гортай картки"
+              >drag to explore</span
+            >
+            <svg viewBox="0 0 95 56">
+              <path
+                d="M89 3C85 18 53 24 43 15 35 6 54 3 53 16 53 31 22 42 5 42M17 31Q12 38 4 42Q11 46 20 48"
+              />
+            </svg>
+          </div>
+          <div class="cards"></div>
+          <div class="controls">
+            <div class="modes">
+              <button id="deckMode" aria-pressed="true">
+                <svg class="icon"><use href="#deck" /></svg
+                ><span data-en="Deck" data-uk="Колода">Deck</span>
+              </button>
+              <button id="gridMode" aria-pressed="false">
+                <svg class="icon"><use href="#grid" /></svg
+                ><span data-en="Grid" data-uk="Сітка">Grid</span>
+              </button>
+            </div>
+            <div class="pager">
+              <button class="round prev" aria-label="Previous project">
+                <svg class="icon back"><use href="#arrow" /></svg>
+              </button>
+              <span class="count"><b>05</b><span>/</span>07</span>
+              <button class="round next" aria-label="Next project">
+                <svg class="icon"><use href="#arrow" /></svg>
+              </button>
+            </div>
+            <button class="shuffle">
+              <svg class="icon"><use href="#shuffle" /></svg
+              ><span data-en="Shuffle" data-uk="Перемішати">Shuffle</span>
+            </button>
+          </div>
+          <p class="sr" aria-live="polite" id="announcement"></p>
+        </section>
+      </main>
+    </div>
+    <dialog id="detail" aria-labelledby="heading"></dialog>
+    <dialog id="viewer" aria-label="Project image"></dialog>
+    <dialog id="demo" lang="uk" aria-label="Демонстрація меморіалу"></dialog>
+  </body>
+</html>
