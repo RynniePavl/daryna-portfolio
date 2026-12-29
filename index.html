@@ -56,7 +56,12 @@
       as="image"
       fetchpriority="high"
     />
-    <link rel="preload" as="font" crossorigin href="assets/fonts/instrument-serif-latin-400-italic.woff2" />
+    <link
+      rel="preload"
+      as="font"
+      crossorigin
+      href="assets/fonts/instrument-serif-latin-400-italic.woff2"
+    />
     <link rel="stylesheet" href="assets/stella.css" />
     <link rel="canonical" href="https://daryna-design.netlify.app/" />
     <meta property="og:url" content="https://daryna-design.netlify.app/" />
@@ -73,11 +78,57 @@
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
+    <svg aria-hidden="true" width="0" height="0" style="position: absolute">
+      <defs>
+        <linearGradient id="silk" x1="0" y1="0" x2=".9" y2=".85">
+          <stop stop-color="#fff6de" />
+          <stop offset=".45" stop-color="#ffe0c5" stop-opacity=".9" />
+          <stop offset="1" stop-color="#db937d" stop-opacity=".78" />
+        </linearGradient>
+        <linearGradient id="blush" x1="0" y1="1" x2="1" y2="0">
+          <stop stop-color="#f9d5bf" />
+          <stop offset="1" stop-color="#dda095" stop-opacity=".64" />
+        </linearGradient>
+        <g id="petal" stroke="#ffe9d6" stroke-linejoin="round">
+          <path
+            d="M59 55C41 46 13 56 23 71C27 78 34 74 38 82C44 95 57 82 59 55Z"
+            fill="url(#blush)"
+          />
+          <path
+            d="M59 58C36 61 15 55 11 36C8 23 2 9 10 10C29 13 53 32 59 58Z"
+            fill="url(#silk)"
+          />
+          <path
+            d="M58 57Q36 45 15 17M55 56Q29 51 16 35M56 58Q40 63 31 71M55 59Q48 67 45 81"
+            fill="none"
+            stroke-width="1.5"
+            opacity=".65"
+          />
+          <g fill="#fffaea" stroke="none">
+            <circle cx="20" cy="33" r="2.5" />
+            <circle cx="26" cy="40" r="1.7" />
+            <circle cx="32" cy="44" r="1.1" />
+            <circle cx="39" cy="71" r="2" />
+          </g>
+        </g>
+        <g id="thorax">
+          <path fill="#aa7165" d="M60 77Q54 41 60 38Q66 41 60 77" />
+          <path
+            d="M60 42Q57 26 48 20M60 42Q63 26 72 20"
+            fill="none"
+            stroke="#ffe4c7"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </g>
+      </defs>
+    </svg>
     <div id="root"><div class="boot">Daryna Pavlenko</div></div>
     <script defer src="assets/projects.js"></script>
     <script defer src="assets/stella.js"></script>
     <script defer src="assets/site.js"></script>
-    <div id="glow" aria-hidden="true"></div><div id="pointer" aria-hidden="true">↗</div>
+    <div id="glow" aria-hidden="true"></div>
+    <div id="pointer" aria-hidden="true">↗</div>
     <dialog id="zoom"></dialog>
     <div id="butterfly" aria-hidden="true"></div>
     <script defer src="assets/flight.js"></script>
