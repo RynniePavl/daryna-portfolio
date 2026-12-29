@@ -285,3 +285,14 @@ if (
     g.style.opacity = c.style.opacity = 0;
   };
 }
+
+function highlightSection(){
+ const current = active ? (active.cover ? "work" : "else") : ["contact","about","else","work"].find(id => document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .36);
+ document.querySelectorAll("nav a").forEach(a=>{
+  if(current && a.hash===href(current)) a.setAttribute("aria-current","location")
+  else a.removeAttribute("aria-current")
+ })
+}
+window.addEventListener("scroll",highlightSection,{passive:true})
+window.addEventListener("hashchange",highlightSection)
+highlightSection()

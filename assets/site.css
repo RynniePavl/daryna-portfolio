@@ -993,3 +993,10 @@ footer {
     background: #211b17;
   }
 }
+@media (min-width:801px){
+  .base{bottom:max(4.3vh,66px)}
+  #hero{padding-bottom:146px}
+  #work{padding-top:max(76px,6vw)}
+  .end{padding-bottom:56px}
+}
+nav [aria-current=location]{text-decoration:underline;text-decoration-color:var(--fire);text-underline-offset:7px}
