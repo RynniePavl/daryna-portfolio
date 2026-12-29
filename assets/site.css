@@ -996,33 +996,47 @@ footer {
   .end{padding-bottom:56px}
 }
 nav [aria-current=location]{text-decoration:underline;text-decoration-color:var(--fire);text-underline-offset:7px}
-#butterfly {
-  position:fixed; top:0; left:0; z-index:8; width:100px;
-  pointer-events:none; visibility:hidden; will-change:transform;
-  filter:drop-shadow(1px 4px 4px #31190545);
+/* The resting positions stay in the document flow, clear of text and controls. */
+.perch, #butterfly {
+  pointer-events:none;
+  user-select:none;
+  background:url('../icon.svg?v=3') center/contain no-repeat;
+  transform:rotate(19deg);
+  opacity:.86;
 }
-#butterfly svg {
-  display:block; overflow:visible;
-  animation:hovering 4s ease-in-out infinite;
+.signature .perch {
+  width:clamp(30px,.32em,57px);
+  margin:.025em 0 0 .115em;
+  animation:float 8s ease-in-out infinite;
 }
-.leftWing,.rightWing {transform-origin:60px 52px}
-.leftWing {--fold:62deg; animation:flap 3.6s ease-in-out infinite}
-.rightWing {--fold:-62deg; animation:flap 3.6s ease-in-out infinite}
-#butterfly.flying :is(.leftWing,.rightWing){animation:beat .26s ease-in-out infinite alternate}
-@keyframes hovering {
-  0%,100%{transform:translateY(2px) rotate(-4deg)}
-  50%{transform:translateY(-5px) rotate(4deg)}
+@keyframes float {
+  0%,100% {transform:translateY(0) rotate(19deg)}
+  50% {transform:translateY(-2px) rotate(14deg)}
 }
-@keyframes flap {
-  0%,18%,39%,62%,100%{transform:perspective(240px) rotateY(0deg)}
-  28%,48%{transform:perspective(240px) rotateY(var(--fold))}
-  82%{transform:perspective(240px) rotateY(calc(var(--fold) * .32))}
+#about .perch {
+  width:42px;
+  transform:rotate(-18deg);
+  filter:sepia(.22) saturate(1.2) brightness(.86);
 }
-@keyframes beat {
-  from{transform:perspective(240px) rotateY(0deg)}
-  to{transform:perspective(240px) rotateY(var(--fold))}
-}
-@media(prefers-reduced-motion:reduce){
-  #butterfly{display:none}
-  .perch{background:url('../icon.svg?v=2') center/contain no-repeat}
+footer .perch {aspect-ratio:1}
+#butterfly {display:none}
+@media(min-width:901px) and (prefers-reduced-motion:no-preference){
+  #butterfly {
+    display:block;
+    position:fixed;
+    top:0;
+    left:2.5vw;
+    width:min(2.65vw,34px);
+    aspect-ratio:1;
+    z-index:3;
+    opacity:0;
+    transform:translate(-50%,var(--height,45vh)) rotate(var(--bank,8deg));
+    transition:opacity .68s ease, transform 1.25s cubic-bezier(.22,.61,.36,1);
+    filter:drop-shadow(0 1px 2px #814c4120);
+  }
+  #butterfly.drifting {opacity:.68}
+  body:has(header.open,dialog[open],a:hover,button:hover,summary:hover,input:hover,:focus-visible) #butterfly.drifting {
+    transition-duration:.18s,1.25s;
+    opacity:0;
+  }
 }
