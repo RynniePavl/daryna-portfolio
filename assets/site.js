@@ -12,12 +12,7 @@ let lastEntry,
 const t = (en, uk, pl) => ({ en, uk, pl })[lang],
   txt = (o) => o?.[lang] || "",
   num = (i) => String(i + 1).padStart(2, "0");
-const wings = `<span class="moth">
-<svg viewBox="0 0 120 100" class="fore"><use href="#petal"/></svg>
-<svg viewBox="0 0 120 100" class="fore mirror"><use href="#petal" transform="translate(120 0) scale(-1 1)"/></svg>
-<svg viewBox="0 0 120 100"><use href="#thorax"/></svg></span>`;
-$("#butterfly").innerHTML = wings;
-const perch = '<span class="perch" aria-hidden="true">' + wings + "</span>";
+const perch = '<span class="perch" aria-hidden="true"></span>';
 const arrow =
   '<svg viewBox="0 0 24 24" aria-hidden="true" class="arr"><path d="M4 20 20 4M4 4h16v16"/></svg>';
 const href = (id) => "#" + lang + (id ? "-" + id : "");
@@ -109,13 +104,6 @@ function setMode(value) {
     .forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
 }
 function track() {
-  if (active) {
-    const distance = $(".case").offsetHeight - innerHeight;
-    $("header").style.setProperty(
-      "--read",
-      Math.min(1, scrollY / Math.max(1, distance)),
-    );
-  }
   $("header").classList.toggle("solid", !!active || scrollY > 40);
   let v = $("#hero video");
   if (v) {
@@ -278,22 +266,33 @@ history.scrollRestoration = "manual";
 window.onhashchange = () => render();
 window.onscroll = document.onvisibilitychange = track;
 render();
-function highlightSection() {
-  const current = active
-    ? active.cover
-      ? "work"
-      : "else"
-    : ["contact", "about", "else", "work"].find(
-        (id) =>
-          document.getElementById(id)?.getBoundingClientRect().top <
-          innerHeight * 0.36,
-      );
-  document.querySelectorAll("nav a").forEach((a) => {
-    if (current && a.hash === href(current))
-      a.setAttribute("aria-current", "location");
-    else a.removeAttribute("aria-current");
-  });
+if (
+  matchMedia("(pointer:fine) and (prefers-reduced-motion:no-preference)")
+    .matches
+) {
+  const g = $("#glow"),
+    c = $("#pointer");
+  document.onpointermove = (e) => {
+    const hit = e.target.closest(".entry,.photo");
+    for (let a of [g, c])
+      a.style.transform =
+        "translate3d(" + e.clientX + "px," + e.clientY + "px,0)";
+    g.style.opacity = 1;
+    c.style.opacity = hit ? 1 : 0;
+    c.textContent = hit?.matches(".photo") ? "+" : "↗";
+  };
+  document.onpointerleave = window.onblur = () => {
+    g.style.opacity = c.style.opacity = 0;
+  };
 }
-window.addEventListener("scroll", highlightSection, { passive: true });
-window.addEventListener("hashchange", highlightSection);
-highlightSection();
+
+function highlightSection(){
+ const current = active ? (active.cover ? "work" : "else") : ["contact","about","else","work"].find(id => document.getElementById(id)?.getBoundingClientRect().top < innerHeight * .36);
+ document.querySelectorAll("nav a").forEach(a=>{
+  if(current && a.hash===href(current)) a.setAttribute("aria-current","location")
+  else a.removeAttribute("aria-current")
+ })
+}
+window.addEventListener("scroll",highlightSection,{passive:true})
+window.addEventListener("hashchange",highlightSection)
+highlightSection()

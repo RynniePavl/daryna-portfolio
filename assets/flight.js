@@ -1,148 +1,135 @@
-// In the gallery the butterfly glides only within the empty outer margin.
-// The flight ends as soon as the reader settles on a section.
+// One continuous flight, with landing points measured from the actual typography.
 (() => {
   const butterfly = document.getElementById("butterfly");
-  const enabled = matchMedia(
-    "(min-width:901px) and (prefers-reduced-motion:no-preference)",
-  );
-  let rest, frame;
-  function settle() {
-    clearTimeout(rest);
-    butterfly.classList.remove("drifting");
-  }
-  function glide() {
-    frame = null;
-    const work = document.getElementById("work");
-    const about = document.getElementById("about");
-    if (
-      !enabled.matches ||
-      !work ||
-      !about ||
-      work.getBoundingClientRect().top > innerHeight * 0.67 ||
-      about.getBoundingClientRect().top < innerHeight * 0.89
-    ) {
-      settle();
-      return;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const clamp = (n, a, b) => Math.max(a, Math.min(n, b));
+  const smooth = (t) => ((t = clamp(t, 0, 1)), t * t * (3 - 2 * t));
+  const box = (selector) =>
+    document.querySelector(selector)?.getBoundingClientRect();
+  let state, destination, frame, lastTime, previousPage;
+  function position() {
+    const w = document.documentElement.clientWidth,
+      h = innerHeight;
+    const margin = w * (w <= 800 ? 0.055 : 0.05);
+    const hero = box("#hero"),
+      start = box(".signature .perch");
+    const phase = scrollY / Math.max(h, 500);
+    const drift = Math.sin(phase * 3.4);
+    const size = clamp(margin * 0.74, 20, 46);
+    let target = [
+      margin * (0.5 + 0.06 * drift),
+      h * (0.46 + 0.17 * Math.sin(phase * 2.7)),
+      size,
+      drift * 24 - 6,
+    ];
+    function land(rect, amount, diameter, angle, arc = 0) {
+      if (!rect?.width || amount <= 0) return;
+      const goal = [
+        rect.left + rect.width / 2,
+        rect.top + rect.height / 2,
+        diameter,
+        angle,
+      ];
+      target = target.map((v, i) => v + (goal[i] - v) * amount);
+      target[1] -= arc * Math.sin(Math.PI * amount);
     }
-    const distance = scrollY / innerHeight;
-    butterfly.style.setProperty(
-      "--height",
-      45 + Math.sin(distance * 2.2) * 13 + "vh",
-    );
-    butterfly.style.setProperty(
-      "--bank",
-      Math.cos(distance * 2.2) * 15 + "deg",
-    );
-    butterfly.classList.add("drifting");
-    clearTimeout(rest);
-    rest = setTimeout(settle, 890);
-  }
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (enabled.matches && !frame) frame = requestAnimationFrame(glide);
-    },
-    { passive: true },
-  );
-  enabled.addEventListener("change", settle);
-  window.addEventListener("hashchange", settle);
-  document.addEventListener("visibilitychange", settle);
-})();
-
-(() => {
-  const glow = document.getElementById("glow");
-  const pointer = document.getElementById("pointer");
-  const motion = matchMedia("(prefers-reduced-motion:no-preference)");
-  let card, lifted, timer, hovered;
-  function setHover(hit) {
-    if (hovered === hit) return;
-    hovered?.classList.remove("cursor-active");
-    hovered = hit;
-    hovered?.classList.add("cursor-active");
-    pointer.style.opacity = hit ? 1 : 0;
-    pointer.textContent = hit?.matches(".photo") ? "+" : "↗";
-  }
-  function flutter(bird) {
-    if (!bird || !motion.matches || bird === lifted) return;
-    lifted = bird;
-    bird.classList.add("lift");
-    const beats = bird
-      .getAnimations({ subtree: true })
-      .filter((a) => a.animationName === "wingbeat");
-    beats.forEach((a) => a.updatePlaybackRate(1.85));
-    clearTimeout(timer);
-    timer = setTimeout(() => {
-      bird.classList.remove("lift");
-      beats.forEach((a) => a.updatePlaybackRate(1));
-      lifted = null;
-    }, 1050);
-  }
-  function relax() {
-    if (!card) return;
-    card.classList.remove("lit");
-    for (const key of ["--rx", "--ry"]) card.style.removeProperty(key);
-    card = null;
-  }
-  function reset() {
-    relax();
-    setHover(null);
-    glow.style.opacity = 0;
-  }
-  function approach(e) {
-    if (!e.target.closest(".signature")) return;
-    const bird = document.querySelector(".signature .perch");
-    const rect = bird.getBoundingClientRect();
-    if (
-      Math.hypot(
-        e.clientX - rect.x - rect.width / 2,
-        e.clientY - rect.y - rect.height / 2,
-      ) < 85
-    )
-      flutter(bird);
-  }
-  document.addEventListener("pointerdown", approach);
-  document.addEventListener(
-    "pointermove",
-    (e) => {
-      if (
-        e.pointerType !== "mouse" ||
-        !motion.matches ||
-        e.target.closest("dialog")
-      )
-        return reset();
-      const { clientX: x, clientY: y } = e;
-      approach(e);
-      const hit = e.target.closest(".entry,.photo");
-      const target = e.target.closest(".grid .entry");
-      if (target !== card) relax();
-      if (target) {
-        card = target;
-        const r = card.getBoundingClientRect();
-        const u = (x - r.left) / r.width,
-          v = (y - r.top) / r.height;
-        card.classList.add("lit");
-        card.style.setProperty("--rx", (0.5 - v) * 5 + "deg");
-        card.style.setProperty("--ry", (u - 0.5) * 5 + "deg");
-        card.style.setProperty("--cx", 100 * u + "%");
-        card.style.setProperty("--cy", 100 * v + "%");
+    if (hero && start) {
+      const progress = smooth(scrollY / (hero.height * 0.48));
+      land(
+        start,
+        1 - progress,
+        clamp(start.width * 1.18, 40, 85),
+        23,
+        Math.min(h * 0.14, 110),
+      );
+      const about = box("#about .perch");
+      if (about?.width)
+        land(
+          about,
+          smooth(1 - Math.abs(about.top - h * 0.42) / (h * 0.4)),
+          Math.min(68, w * 0.06),
+          -22,
+          60,
+        );
+    }
+    for (const section of ["#work", "#else"]) {
+      const count = box(section + " h2 sup");
+      if (count && count.right + 64 < w * 0.94) {
+        const focus =
+          smooth((h * 0.57 - count.top) / (h * 0.26)) *
+          smooth((count.top - 72) / 38);
+        if (focus > 0) target[1] = Math.min(target[1], count.top - 64);
+        land(
+          {
+            left: count.right + 19,
+            top: count.top - 15,
+            width: 32,
+            height: 32,
+          },
+          focus,
+          clamp(w * 0.04, 31, 55),
+          16,
+          36,
+        );
       }
-      const pos = "translate3d(" + x + "px," + y + "px,0)";
-      glow.style.transform = pointer.style.transform = pos;
-      glow.style.opacity = 1;
-      setHover(hit);
-    },
-    { passive: true },
-  );
-  window.addEventListener("blur", reset);
-  window.addEventListener("hashchange", reset);
-  document.addEventListener("pointerleave", reset);
-  document.addEventListener(
-    "scroll",
-    () => {
-      relax();
-      setHover(null);
-    },
-    { passive: true },
-  );
-  motion.addEventListener("change", reset);
+    }
+    const foot = box("#contact .perch");
+    if (foot)
+      land(foot, smooth((h - foot.top) / Math.min(h * 0.35, 230)), 36, 15, 25);
+    target[0] = clamp(target[0], target[2] * 0.48, w - target[2] * 0.48);
+    target[1] = clamp(target[1], Math.min(h * 0.32, 100), h - 32);
+    return target;
+  }
+  function animate(now) {
+    const dt = clamp(now - lastTime, 1, 60);
+    lastTime = now;
+    const moving = Math.hypot(
+      destination[0] - state[0],
+      destination[1] - state[1],
+    );
+    const tilt = clamp((destination[0] - state[0]) * 0.32, -34, 34);
+    const done = moving < 0.4 && Math.abs(destination[2] - state[2]) < 0.2;
+    state = done
+      ? destination
+      : state.map(
+          (v, i) => v + (destination[i] - v) * (1 - Math.exp(-dt / 105)),
+        );
+    const [x, y, width, angle] = state;
+    butterfly.style.transform =
+      "translate3d(" +
+      x +
+      "px," +
+      y +
+      "px,0) translate(-50%,-50%) rotate(" +
+      (angle + tilt) +
+      "deg) scale(" +
+      width / 100 +
+      ")";
+    butterfly.style.visibility = "visible";
+    butterfly.classList.toggle("flying", moving > 5);
+    frame = done ? 0 : requestAnimationFrame(animate);
+  }
+  function update() {
+    if (reduced.matches) return;
+    destination = position();
+    const page = document.querySelector("main");
+    if (previousPage !== page) {
+      state = destination;
+      previousPage = page;
+    }
+    if (!frame) {
+      lastTime = performance.now();
+      frame = requestAnimationFrame(animate);
+    }
+  }
+  new ResizeObserver(update).observe(document.getElementById("root"));
+  new MutationObserver(update).observe(document.getElementById("root"), {
+    childList: true,
+  });
+  window.addEventListener("scroll", update, { passive: true });
+  window.addEventListener("resize", update);
+  window.addEventListener("hashchange", update);
+  reduced.addEventListener("change", update);
+  document.fonts.ready.then(update);
+  update();
 })();
