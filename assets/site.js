@@ -12,7 +12,7 @@ let lastEntry,
 const t = (en, uk, pl) => ({ en, uk, pl })[lang],
   txt = (o) => o?.[lang] || "",
   num = (i) => String(i + 1).padStart(2, "0");
-const flower = '<img class="flower" src="icon.svg" alt="">';
+const perch = '<span class="perch" aria-hidden="true"></span>';
 const arrow =
   '<svg viewBox="0 0 24 24" aria-hidden="true" class="arr"><path d="M4 20 20 4M4 4h16v16"/></svg>';
 const href = (id) => "#" + lang + (id ? "-" + id : "");
@@ -26,7 +26,7 @@ ${link("contact", t("Let’s talk", "Контакти", "Kontakt") + arrow, "tal
 <button id="menu" aria-expanded="false">${d.nav.menu}<i></i></button></header>`;
 }
 function footer() {
-  return `<footer id="contact"><div class="small">${flower} ${d.nav.contact}</div>
+  return `<footer id="contact"><div class="small">${perch} ${d.nav.contact}</div>
 <a class="contact" href="mailto:${email}">${t("Let’s <em>talk</em>", "Напиши <em>мені</em>", "Napisz <em>do mnie</em>")} ${arrow}</a>
 <div class="social"><a href="mailto:${email}">${email}</a><a href="https://t.me/pvlnchik" target="_blank" rel="noopener">Telegram ↗</a><a href="https://wa.me/380996760367" target="_blank" rel="noopener">WhatsApp ↗</a></div>
 <div class="end">© Daryna Pavlenko 2026 ${link("", t("Back to top", "Нагору", "Do góry") + " ↑")}</div></footer>`;
@@ -41,7 +41,7 @@ function entry(p, i) {
 function home() {
   return `<main><section id="hero"><video muted loop playsinline poster="media/hero/02-hero-poster.jpg" preload="auto"><source media="(max-width:900px)" src="media/hero/04-hero-loop-1080.mp4"><source src="media/hero/03-hero-loop-1920.mp4"></video>
 <div class="signature"><div class="small role">${t("Digital Designer", "Диджитал-дизайнерка", "Projektantka cyfrowa")}</div>
-<h1>Daryna${flower}<em>Pavlenko</em></h1>
+<h1>Daryna${perch}<em>Pavlenko</em></h1>
 <p>${t("Web & UI design", "Веб та UI-дизайн", "Strony i UI")} <b>/</b> ${t("Visual identity", "Айдентика", "Identyfikacja")} <b>/</b> Motion</p></div>
 <div class="base">${link("work", "<span>" + arrow + "</span>" + t("Selected work", "Вибрані роботи", "Wybrane projekty"), "down")}
 <button id="play"><span></span><i><svg viewBox="0 0 50 50"><circle cx="25" cy="25" r="23" pathLength="100"/></svg></i></button></div></section>
@@ -49,7 +49,7 @@ function home() {
 <div class="views"><button data-mode="grid">◫ &nbsp;${t("Gallery", "Галерея", "Galeria")}</button><button data-mode="list">☰ &nbsp;${t("List", "Список", "Lista")}</button></div></div>
 <div id="collection" class="${mode}">${projects.slice(0, 7).map(entry).join("")}</div></section>
 <section id="else"><h2><em>Else</em><sup>03</sup></h2><div class="list">${projects.slice(7).map(entry).join("")}</div></section>
-<section id="about"><div><h2>${t("About <em>me</em>", "Про <em>мене</em>", "O <em>mnie</em>")}</h2>${flower}</div>
+<section id="about"><div><h2>${t("About <em>me</em>", "Про <em>мене</em>", "O <em>mnie</em>")}</h2>${perch}</div>
 <div><p>${t("I’m Daryna, a digital designer. I work on everything from a touchscreen memorial in Zhytomyr to product configurators and fashion campaigns.", "Я Дарина. Проєктую сайти й інтерфейси, працюю з фотографією та відео. Серед моїх проєктів є сенсорна стела в Житомирі, конфігуратор товарів і модні кампанії.", "Jestem Daryna. Projektuję strony i interfejsy, pracuję z fotografią i wideo. Moje projekty obejmują ekran dotykowy w Żytomierzu, konfigurator produktów i kampanie modowe.")}</p>
 ${d.capabilities.groups.map((g) => `<details><summary>${g.title}</summary>${g.text}</details>`).join("")}</div></section></main>`;
 }

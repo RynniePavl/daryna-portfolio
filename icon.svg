@@ -1,1 +1,30 @@
-<svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><g fill="#fa7140"><ellipse id="a" cx="30" cy="30" rx="7" ry="30"/><use href="#a" transform="rotate(45 30 30)"/><use href="#a" transform="rotate(90 30 30)"/><use href="#a" transform="rotate(135 30 30)"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 100">
+  <defs>
+    <linearGradient id="amber" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#ffe19b"/><stop offset=".32" stop-color="#ff983a"/><stop offset=".68" stop-color="#ff672b"/><stop offset="1" stop-color="#ea4017"/>
+    </linearGradient>
+    <g id="wing" stroke="#301913" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="#321a14" stroke-width="2" d="M59 55C45 43 16 45 19 65Q20 77 28 78Q31 87 41 85Q49 92 54 80Q60 72 59 55Z"/>
+      <path fill="url(#amber)" d="M58 55C47 47 24 48 24 63Q25 72 32 73Q37 81 42 78Q53 85 58 55Z"/>
+      <path fill="none" stroke-width="1.6" d="M57 56Q42 62 24 63M57 56Q42 66 32 74M57 56Q46 69 42 79M40 59Q34 66 39 70"/>
+      <path fill="#2a1713" stroke-width="2" d="M59 54C53 32 24 8 7 9C-1 10 7 34 10 41Q10 48 17 54Q25 61 57 57Z"/>
+      <path fill="url(#amber)" d="M57 54Q45 29 19 18L24 26L17 27L22 35L15 37Q19 54 34 54Z"/>
+      <path fill="none" stroke-width="2" d="M58 55Q36 41 24 26M57 55Q38 50 22 35M47 47L33 27M36 38L34 29M42 48L24 52M30 41L18 44"/>
+      <g fill="#fff3d6" stroke="none">
+        <ellipse cx="11" cy="16" rx="3.6" ry="1.9" transform="rotate(38 11 16)"/>
+        <ellipse cx="15" cy="23" rx="3.5" ry="1.8" transform="rotate(32 15 23)"/>
+        <circle cx="13" cy="32" r="2.2"/><circle cx="19" cy="31" r="1.4"/>
+        <circle cx="13" cy="40" r="1.3"/><circle cx="16" cy="47" r="1.4"/><circle cx="21" cy="53" r="1.4"/>
+        <circle cx="24" cy="69" r="1.5"/><circle cx="29" cy="75" r="1.7"/><circle cx="36" cy="81" r="1.5"/><circle cx="46" cy="83" r="1.6"/>
+      </g>
+    </g>
+  </defs>
+  <g class="leftWing"><use xlink:href="#wing"/></g>
+  <g class="rightWing"><use xlink:href="#wing" transform="translate(120 0) scale(-1 1)"/></g>
+  <g fill="#24130f">
+    <path d="M60 77Q50 42 60 37Q70 42 60 77"/>
+    <circle cx="60" cy="38" r="4"/>
+    <path d="M59 39Q57 24 48 19M61 39Q63 24 72 19" stroke="#24130f" fill="none" stroke-width="1.9"/>
+    <circle cx="48" cy="19" r="1.8"/><circle cx="72" cy="19" r="1.8"/>
+  </g>
+</svg>
