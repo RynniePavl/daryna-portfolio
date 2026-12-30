@@ -49,9 +49,9 @@ function home() {
 <div class="views"><button data-mode="grid">◫ &nbsp;${t("Gallery", "Галерея", "Galeria")}</button><button data-mode="list">☰ &nbsp;${t("List", "Список", "Lista")}</button></div></div>
 <div id="collection" class="${mode}">${projects.slice(0, 7).map(entry).join("")}</div></section>
 <section id="else"><h2><em>Else</em><sup>03</sup></h2><div class="list">${projects.slice(7).map(entry).join("")}</div></section>
-<section id="about"><div><h2>${t("About <em>me</em>", "Про <em>мене</em>", "O <em>mnie</em>")}</h2>${perch}</div>
+<section id="about"><div><h2>${t("About <em>me</em>", "Про <em>мене</em>", "O <em>mnie</em>")}</h2>${perch}${link("toolkit",t("My toolkit","Мої інструменти","Moje narzędzia")+" ↓","kitLink")}</div>
 <div><p>${t("I’m Daryna, a digital designer. I work on everything from a touchscreen memorial in Zhytomyr to product configurators and fashion campaigns.", "Я Дарина. Проєктую сайти й інтерфейси, працюю з фотографією та відео. Серед моїх проєктів є сенсорна стела в Житомирі, конфігуратор товарів і модні кампанії.", "Jestem Daryna. Projektuję strony i interfejsy, pracuję z fotografią i wideo. Moje projekty obejmują ekran dotykowy w Żytomierzu, konfigurator produktów i kampanie modowe.")}</p>
-${d.capabilities.groups.map((g) => `<details><summary>${g.title}</summary>${g.text}</details>`).join("")}</div></section></main>`;
+${d.capabilities.groups.map((g) => `<details><summary>${g.title}</summary>${g.text}</details>`).join("")}</div></section>${toolkit()}</main>`;
 }
 function media(m) {
   const label = (txt(m.caption) || txt(m.alt)).replaceAll('"', "&quot;");
@@ -129,9 +129,11 @@ function render(force = false) {
     document.documentElement.lang = lang;
     document.title =
       (p ? txt(p.title) + " — " : "") + "Daryna Pavlenko | Digital Designer";
+    disposeKit();
     root.innerHTML = header() + (p ? project(p) : home()) + footer();
     if (!p) {
       setMode(mode);
+      mountToolkit();
       const v = $("#hero video"),
         btn = $("#play");
       function state() {
@@ -158,7 +160,7 @@ function render(force = false) {
   $("header").classList.remove("open");
   $("#menu").setAttribute("aria-expanded", false);
   const el =
-    ["work", "else", "about", "contact"].includes(id) &&
+    ["work", "else", "about", "toolkit", "contact"].includes(id) &&
     document.getElementById(id);
   const back =
     previous &&
@@ -249,13 +251,15 @@ root.onclick = (e) => {
   if (b.dataset.lang) {
     e.preventDefault();
     const y = scrollY;
+    const kitOffset = $("#toolkit")?.getBoundingClientRect().top;
+    const inTools = !active && kitOffset < innerHeight * .4 && $("#toolkit").getBoundingClientRect().bottom > 100;
     history.replaceState(
       null,
       "",
-      "#" + b.dataset.lang + (active ? "-" + active.slug : ""),
+      "#" + b.dataset.lang + (active ? "-" + active.slug : inTools ? "-toolkit" : ""),
     );
     render(true);
-    window.scrollTo(0, y);
+    window.scrollTo(0, inTools ? $("#toolkit").offsetTop - kitOffset : y);
     track();
   } else if (b.hash && b.hash === location.hash) {
     e.preventDefault();
